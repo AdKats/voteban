@@ -208,7 +208,7 @@ namespace PRoConEvents
 
         public String GetPluginAuthor()
         {
-            return "TimSad";
+            return "TimSad (maintained by Prophet731)";
         }
 
         public String GetPluginWebsite()
