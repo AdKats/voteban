@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Net;
 using System.Text.RegularExpressions;
 using System.Timers;
-using System.Web;
+
+using Flurl.Http;
 
 using PRoCon.Core;
 using PRoCon.Core.Battlemap;
@@ -1922,29 +1922,17 @@ namespace PRoConEvents
 
         public class BattlelogClient
         {
-            private HttpWebRequest req = null;
-
-            WebClient client = null;
-
             private String fetchWebPage(ref String html_data, String url)
             {
                 try
                 {
-                    if (client == null)
-                        client = new WebClient();
-
-                    html_data = client.DownloadString(url);
+                    html_data = url.GetStringAsync().Result;
                     return html_data;
                 }
-                catch (WebException e)
+                catch (FlurlHttpException)
                 {
-                    if (e.Status.Equals(WebExceptionStatus.Timeout))
-                        throw new Exception("HTTP request timed-out");
-                    else
-                        throw;
+                    throw new Exception("HTTP request failed");
                 }
-
-                return html_data;
             }
 
             public String getClanTag(String player)
